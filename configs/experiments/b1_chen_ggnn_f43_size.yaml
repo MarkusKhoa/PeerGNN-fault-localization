@@ -1,0 +1,25 @@
+# GGNN on the 43 scenario-relative features, Chen Table 2 rows 4/5 setting (size transfer, EPRIckt24 SLG held out).
+# Same as b1_chen_ggnn_f43.yaml except the split. Same grid over T {4, 8, 16, 32}. Batch 32 (configs/train.yaml).
+# Run with --include-disabled.
+model_id: b1_ggnn
+split: size_transfer
+train: false
+protocol: p4rest_ggnn_f43_size
+feature_set: relative43
+epochs: 20
+lr: 0.001
+hidden_dim: 32
+message_steps: 8
+dropout: 0.0
+in_channels: 9
+n_estimators: 100
+n_jobs: -1
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  T: [4, 8, 16, 32]
+  lr: [0.001]

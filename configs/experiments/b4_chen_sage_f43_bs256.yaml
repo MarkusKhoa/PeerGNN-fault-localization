@@ -1,0 +1,20 @@
+# GraphSAGE on the 43 scenario-relative features, Chen Table 2 row 3 setting, large-batch run (use with configs/train_bs256.yaml).
+# Same as b4_chen_sage_f43.yaml but: graph_layers fixed to 3 (the value the f43 grid picked most often), no T/layer grid,
+# so one training pass per seed with early stopping on the 20% validation split. Run with --include-disabled.
+model_id: b4_sage
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_sage_f43_row3_bs256
+feature_set: relative43
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 3
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3

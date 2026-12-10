@@ -1,0 +1,24 @@
+# SweepGnn: type-conditioned backward/forward sweep on the rooted feeder tree.
+# Same split, seeds, epochs, early stopping and validation as b1_chen_ggnn.yaml so results pair by seed.
+# There is no T: two sweeps cover the whole tree. message_steps is only used to size batches.
+model_id: sweep_gnn
+split: unseen_feeder_ggnn
+train: true
+protocol: p4rest_sweep_row3
+epochs: 20
+lr: 0.001
+hidden_dim: 20
+rank: 2
+typed: true
+pool: maxmean
+sweeps: both
+shuffle_types: false
+message_steps: 2
+dropout: 0.0
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+# No lr grid: b1_chen_ggnn.yaml uses lr 0.001 only, so both models get the same tuning budget.

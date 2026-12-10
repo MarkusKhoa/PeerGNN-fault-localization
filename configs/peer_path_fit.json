@@ -1,0 +1,12 @@
+{
+  "arms": ["gate", "raw_gate", "fixed", "fit_only"],
+  "seeds": [42, 123, 456],
+  "protocols": ["row7", "row8", "row2", "row3", "row9", "SLG_to_LL", "LLG_to_LL"],
+  "parent_for_rows_4_and_6": "row2",
+  "permutation_seed": 2026,
+  "validation": "minimum source validation cross-entropy",
+  "objective": "full-node cross-entropy",
+  "optimization": "joint from scratch, same archived source splits, augmentation and training budget",
+  "main_arm": "gate",
+  "noise_protocol": "archived paper_noise cohorts and draws at 30 dB"
+}

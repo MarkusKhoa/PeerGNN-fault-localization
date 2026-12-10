@@ -1,0 +1,23 @@
+# P4REST-RF control (EPRI 16:1 negative sampling, balanced_subsample), three seeds, row 2 training set
+# (IEEE123, IEEE34, EPRIckt5, DISCOp23 -> DISCOp21 SLG). Same settings as b0_random_forest.yaml, which was a single
+# seed-0 smoke result. This is NOT the Chen all-node RF (b0_chen_rf.yaml); it is reported as an extra, stronger RF.
+# No grid and no validation split. Run with --include-disabled.
+model_id: b0_random_forest
+split: unseen_feeder
+train: false
+protocol: p4rest_epri16_3seeds_row2
+epochs: 1
+n_estimators: 100
+n_jobs: -1
+negative_ratio: 16
+class_weight: balanced_subsample
+in_channels: 9
+lr: 0.001
+hidden_dim: 32
+message_steps: 8
+dropout: 0.0
+seeds: [42, 123, 456]
+val_fraction: 0.0
+retrain_full: true
+patience: 0
+grid_epochs: 1

@@ -1,0 +1,23 @@
+# GraphSAGE on the 43 scenario-relative features, Chen Table 2 row 2 setting (four training feeders, DISCOp21 SLG held out).
+# Same as b4_chen_sage_f43.yaml except the split. Batch 32 (configs/train.yaml). Run with --include-disabled.
+model_id: b4_sage
+split: unseen_feeder
+train: false
+protocol: p4rest_sage_f43_row2
+feature_set: relative43
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]

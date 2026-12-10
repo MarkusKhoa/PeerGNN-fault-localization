@@ -1,0 +1,30 @@
+# PeerRerank with the no-edge ContrastGnn as stage 1, Chen Table 2 row 7 (LL -> LLG, EPRIckt24).
+# Identical to contrast_gnn_noedge_row7.yaml except model_id and the three rerank keys: stage 1 uses no edges at all
+# (graph_layers 0, use_depth false, no virtual node); the tree enters only through the pairwise relations between
+# the shortlisted candidates. No grid (nothing to select). Run with --include-disabled.
+model_id: peer_rerank
+split: fault_ll_to_llg
+train: false
+protocol: p4rest_peer_rerank_noedge_row7
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 0
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: false
+use_depth: false
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+candidates: 16
+rerank_layers: 2
+shortlist_weight: 1.0

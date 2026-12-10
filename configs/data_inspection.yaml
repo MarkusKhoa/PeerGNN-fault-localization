@@ -1,0 +1,105 @@
+# Local inspection of the already-downloaded fault-localization release.
+# Paths are relative to workspace_root unless absolute.
+
+workspace_root: "."
+
+data:
+  extracted_candidates:
+    - Datasets/Datasets
+    - Datasets
+  archive: Datasets.zip
+  metadata: metadata.csv
+  readme: readme.md
+  ignore_name_substrings:
+    - ".DS_Store"
+    - "__MACOSX"
+
+published:
+  record_url: "https://zenodo.org/records/21622987"
+  doi: "10.5281/zenodo.21622987"
+  version_label: "v1"
+  associated_paper_url: "https://doi.org/10.1016/j.egyai.2026.100846"
+  associated_paper_doi: "10.1016/j.egyai.2026.100846"
+  checksums:
+    Datasets.zip:
+      algo: md5
+      value: c844917ac8240b185a66b2f618afc64f
+    metadata.csv:
+      algo: md5
+      value: c433ed10980c09b365077c6729442ba7
+    readme.md:
+      algo: md5
+      value: 02696ea9c31e974238bb019c4633edd9
+
+documented:
+  n_scenarios: 81646
+  n_feeders: 9
+  fault_types: [SLG, LL, LLG, LLL]
+  n_features: 9
+  graph_type: undirected
+  feature_names:
+    - fault_current_magnitude
+    - fault_current_angle
+    - fault_voltage_magnitude
+    - fault_voltage_angle
+    - prefault_current_magnitude
+    - prefault_current_angle
+    - prefault_voltage_magnitude
+    - prefault_voltage_angle
+    - categorical_node_type
+  node_type_map:
+    0: Bus
+    1: Energy meter
+    2: Load
+    3: Monitor
+    4: Voltage source
+    5: Transformer
+    6: Capacitor control
+    7: Capacitor
+    8: Reactor
+    9: Regulator control
+    10: Fuse
+    11: Generator
+    12: Recloser
+  feeder_table:
+    0: {name: IEEE123, documented_nodes: 132, documented_physical_edges: 131, filename: IEEE123}
+    1: {name: IEEE34, documented_nodes: 56, documented_physical_edges: 55, filename: IEEE34}
+    2: {name: IEEE37, documented_nodes: 39, documented_physical_edges: 38, filename: IEEE37}
+    3: {name: IEEElv, documented_nodes: 906, documented_physical_edges: 905, filename: IEEElv, documented_network: "IEEE Low Voltage"}
+    4: {name: EPRIckt5, documented_nodes: 2998, documented_physical_edges: 2997, filename: EPRIckt5, documented_network: "EPRI ckt5"}
+    5: {name: EPRIckt7, documented_nodes: 1255, documented_physical_edges: 1254, filename: EPRIckt7, documented_network: "EPRI ckt7"}
+    6: {name: EPRIckt24, documented_nodes: 6058, documented_physical_edges: 6057, filename: EPRIckt24, documented_network: "EPRI ckt24"}
+    7: {name: DISCOp23, documented_nodes: 476, documented_physical_edges: 475, filename: DISCOp23, documented_network: "DISCO p1uhs23"}
+    8: {name: DISCOp21, documented_nodes: 75, documented_physical_edges: 74, filename: DISCOp21, documented_network: "DISCO p1uhs21"}
+  scaler:
+    method: sklearn.preprocessing.MinMaxScaler
+    range: [0, 1]
+    fitted_separately_per_feeder: true
+    electrical_channels_only: true
+    node_type_not_scaled: true
+  units_before_normalization:
+    voltage: volts
+    current: amperes
+    angle: degrees
+  magnitude_reduction: "average across available phases"
+  angle_reduction: "first available phase"
+  scenarios_per_location:
+    ten: [IEEE123, IEEE34, IEEE37, DISCOp21]
+    two: [IEEElv, EPRIckt5, EPRIckt7, EPRIckt24, DISCOp23]
+
+scan:
+  representative_first: true
+  full_scan: true
+  shortest_path_samples: 64
+  neighbor_distance_nodes: 32
+  rng_seed: 42
+  checksums:
+    sidecar_files: true
+    archive: true
+    extracted_tensors: true
+    zip_member_crc: true
+  duplicate_scan: true
+  max_validation_failures_recorded: 5000
+
+outputs:
+  reports_dir: reports/step01_02

@@ -1,0 +1,15 @@
+# P4REST-RF (EPRI 16:1, seed 0). Not Chen Table 2. See b0_chen_rf.yaml.
+model_id: b0_random_forest
+split: unseen_feeder
+train: false
+protocol: p4rest_epri16
+epochs: 1
+n_estimators: 100
+n_jobs: -1
+negative_ratio: 16
+class_weight: balanced_subsample
+in_channels: 9
+lr: 0.001
+hidden_dim: 32
+message_steps: 8
+dropout: 0.0

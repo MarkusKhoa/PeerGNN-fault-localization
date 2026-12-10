@@ -1,0 +1,14 @@
+model_id: edge_cut_sum
+split: fault_lll_to_llg
+train: false
+protocol: edge_cut_sum_row8
+noise_augment: true
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+message_steps: 2
+dropout: 0
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3

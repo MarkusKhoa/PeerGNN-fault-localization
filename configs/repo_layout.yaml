@@ -1,0 +1,116 @@
+# Locked P4REST layout. Later agents must not invent folders outside this map.
+# Canvas Step 2+ implementation files are listed as allowed-when-that-step-runs.
+# Python packages live at repo root (no wrapping p4rest/ folder).
+# The audit package is named inspection/ so it does not shadow the stdlib inspect module.
+
+scripts_role: thin_cli_only
+
+allow:
+  python_packages:
+    - data/
+    - metrics/
+    - models/
+    - models/baselines/
+    - models/proposed/
+    - training/
+    - eval/
+    - inspection/
+  tests:
+    - tests/data/
+    - tests/metrics/
+    - tests/models/
+    - tests/training/
+    - tests/eval/
+    - tests/inspect/
+  configs:
+    - configs/data_inspection.yaml
+    - configs/repo_layout.yaml
+    - configs/protocol.yaml          # Canvas Step 2
+    - configs/train.yaml             # Canvas Step 3
+    - configs/experiments/           # Canvas Step 4 (B0–B6 YAML)
+  scripts_cli:
+    - scripts/inspect_release.py
+    - scripts/run_protocol.py        # Canvas Step 2
+    - scripts/run_train.py           # Canvas Step 3
+    - scripts/run_figures.py         # figures amendment (2026-11-02): thin CLI over eval/figure_jobs.py
+  reports:
+    - reports/step01_02/             # frozen audit (do not edit 20261027T021609Z); new figure runs get their own run id
+    - reports/step03_protocol/       # Canvas Step 2; children: tables/, evidence/, logs/, figures/
+    - reports/step04_train/          # Canvas Steps 3–6; children: tables/, evidence/, logs/, artifacts/, figures/
+  literature:
+    - papers-related/
+    - papers-related/literature_map.yaml   # data for figure F14 (no code under papers-related/)
+
+# Figures amendment (2026-11-02), approved by the project owner.
+# figures/ is an allowed child of any reports/<bucket>/<runid>/ folder. It holds:
+#   <stem>.png, <stem>.svg, captions/<stem>.md, index.md, manifest.json
+# Plotting code lives only in eval/plots.py (pure functions) and eval/figure_jobs.py (reads report tables,
+# writes figures). eval/rescore.py is reserved for the Tier 2 re-scoring pass. matplotlib is an optional
+# dependency (pip install -e .[viz]); training does not import it. Figure runs never edit an existing run folder.
+figures:
+  child_folder: figures/
+  code:
+    - eval/plots.py
+    - eval/figure_jobs.py
+    - eval/rescore.py                # rebuild trained models from artifacts and score again (never trains)
+    - eval/diagnostics.py            # sensitivity by hop, accuracy by group, learned type tables
+    - eval/arch_diagram.py           # architecture block diagrams of the proposed models (HBGNN-style), one spec per model_id
+  tests:
+    - tests/eval/test_plots.py
+    - tests/eval/test_figure_jobs.py
+    - tests/eval/test_diagnostics.py
+    - tests/eval/test_arch_diagram.py
+  proposed_model:
+    - models/proposed/sweep_gnn.py   # SweepGnn: type-conditioned backward/forward sweep (2026-11-03)
+    - tests/models/test_sweep_gnn.py
+    - models/proposed/contrast_gnn.py   # ContrastGnn: scenario-relative tabular encoder + edge-conditioned attention (2026-11-04)
+    - tests/models/test_contrast_gnn.py
+
+deny:
+  - p4rest/
+  - src/
+  - notebooks/
+  - docs/
+  - lib/
+  - inspect/                         # would shadow stdlib inspect; use inspection/
+  - new libraries under scripts/     # e.g. protocol_lib.py, train_lib.py
+  - "*.py under papers-related/"
+  - "*.py under Datasets/"
+  - editing reports/step01_02/20261027T021609Z/
+  - writing or repairing Datasets/**/*.pt
+  - Lightning
+  - Hydra
+  - reports buckets other than step01_02, step03_protocol, step04_train
+
+step2_gate:
+  implement_only_in:
+    - data/
+    - metrics/
+    - configs/protocol.yaml
+    - scripts/run_protocol.py
+    - tests/data/
+    - tests/metrics/
+    - reports/step03_protocol/<runid>/
+  not_yet: false
+
+step3_gate:
+  implement_only_in:
+    - training/
+    - configs/train.yaml
+    - scripts/run_train.py
+    - tests/training/
+    - reports/step04_train/<runid>/
+  not_yet: false
+
+step4_gate:
+  implement_only_in:
+    - models/baselines/
+    - eval/
+    - training/
+    - configs/experiments/
+    - scripts/run_train.py
+    - tests/models/
+    - tests/eval/
+    - tests/training/
+    - reports/step04_train/<runid>/
+  not_yet: false

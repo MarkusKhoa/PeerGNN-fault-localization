@@ -1,0 +1,92 @@
+# Chen 2026 evaluation contract (Canvas Step 2). No training.
+# Paths are relative to workspace_root unless absolute.
+
+workspace_root: "."
+
+outputs:
+  reports_dir: reports/step03_protocol
+  write_hop_matrices: true
+
+data:
+  extracted_candidates:
+    - Datasets/Datasets
+    - Datasets
+  ignore_name_substrings:
+    - ".DS_Store"
+    - "__MACOSX"
+
+graph:
+  direction: undirected
+  hop_source: bfs_on_A
+  never_use_published_D: true
+
+splits:
+  unseen_feeder:
+    description: "Chen Table 2 Rows 2–3: hold out DISCO p1uhs21, SLG."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    train_feeders_ggnn_row: [IEEE123, IEEE34, EPRIckt5, DISCOp23, IEEElv]
+    test_feeders: [DISCOp21]
+    fault_types: [SLG]
+  size_transfer:
+    description: "Chen Table 2 Rows 4–5: train small/medium, test EPRI ckt24, SLG."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    test_feeders: [EPRIckt24]
+    fault_types: [SLG]
+  # Chen Table 2 Rows 6–9 (fault-type transfer). fault_types = training type, test_fault_types = test type.
+  fault_slg_to_llg:
+    description: "Chen Table 2 Row 6: train four feeders on SLG, test EPRI ckt24 on LLG."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    test_feeders: [EPRIckt24]
+    fault_types: [SLG]
+    test_fault_types: [LLG]
+  fault_ll_to_llg:
+    description: "Chen Table 2 Row 7: train four feeders on LL, test EPRI ckt24 on LLG."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    test_feeders: [EPRIckt24]
+    fault_types: [LL]
+    test_fault_types: [LLG]
+  fault_lll_to_llg:
+    description: "Chen Table 2 Row 8: train four feeders on LLL, test EPRI ckt24 on LLG. EPRIckt5 LLL rows that copy LLG rows are dropped."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    test_feeders: [EPRIckt24]
+    fault_types: [LLL]
+    test_fault_types: [LLG]
+  fault_llg_to_lll:
+    description: "Chen Table 2 Row 9 as printed in the table: train LLG, test EPRI ckt24 LLL. The paper's text says SLG to LLL; the table is followed."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23]
+    test_feeders: [EPRIckt24]
+    fault_types: [LLG]
+    test_fault_types: [LLL]
+
+  # Clean confirmation feeders (added after the Chen rows were locked; they change no existing split). They are in no
+  # Chen split and were never used for training, tuning or design. Evaluated zero-shot with saved checkpoints.
+  # train_feeders lists the largest training set that any source checkpoint used; it only feeds the disjointness check.
+  fresh_ckt7:
+    description: "EPRI ckt7, SLG, zero-shot with checkpoints trained on the row 2 or row 3 training sets."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23, IEEElv]
+    test_feeders: [EPRIckt7]
+    fault_types: [SLG]
+  fresh_ieee37:
+    description: "IEEE 37, SLG, zero-shot with checkpoints trained on the row 2 or row 3 training sets."
+    train_feeders: [IEEE123, IEEE34, EPRIckt5, DISCOp23, IEEElv]
+    test_feeders: [IEEE37]
+    fault_types: [SLG]
+
+metrics:
+  top_k: [1, 3, 5]
+  coverage_radii: [1, 2, 3, 5]
+  report_normalized: true
+
+scaler:
+  default_mode: as_released
+  modes: [as_released, train_only_derived, prefault_only]
+  electrical_channels: [0, 1, 2, 3, 4, 5, 6, 7]
+  node_type_channel: 8
+  fault_channels: [0, 1, 2, 3]
+  prefault_channels: [4, 5, 6, 7]
+
+filters:
+  drop_epri_ckt5_llg_lll_twins: true
+  isolate_ieee37_types: true
+  bus_only: false
+  node_type_bus: 0

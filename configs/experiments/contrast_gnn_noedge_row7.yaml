@@ -1,0 +1,28 @@
+# No-edge control for ContrastGnn on Chen Table 2 row 7 (fault_ll_to_llg, EPRIckt24 LLG). Same as contrast_gnn_noedge.yaml except the split.
+# Identical to contrast_gnn.yaml except that every use of edges is removed: graph_layers 0 and use_depth false, so the
+# model is a per-node tabular encoder over the 43 scenario-relative features. No grid (nothing to select).
+# Purpose: separate the contribution of the scenario-relative features from the contribution of the graph.
+# Run with --include-disabled.
+model_id: contrast_gnn
+split: fault_ll_to_llg
+train: false
+protocol: p4rest_contrast_noedge_row7
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 0
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: false
+use_depth: false
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8

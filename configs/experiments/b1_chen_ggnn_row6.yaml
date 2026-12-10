@@ -1,0 +1,23 @@
+# GGNN (B1) on Chen Table 2 row 6 (fault_slg_to_llg): four training feeders, test EPRIckt24. Copied from b1_chen_ggnn_4feeders.yaml.
+#   python scripts/run_train.py --experiment configs/experiments/b1_chen_ggnn_row6.yaml --include-disabled
+model_id: b1_ggnn
+split: fault_slg_to_llg
+train: false
+protocol: chen_table2_row6_attempt
+epochs: 20
+lr: 0.001
+hidden_dim: 32
+message_steps: 8
+dropout: 0.0
+in_channels: 9
+n_estimators: 100
+n_jobs: -1
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  T: [4, 8, 16, 32]
+  lr: [0.001]

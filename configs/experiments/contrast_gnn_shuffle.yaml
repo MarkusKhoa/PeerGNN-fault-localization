@@ -1,0 +1,29 @@
+# Negative control for ContrastGnn, Chen Table 2 row 3 setting (five training feeders, DISCOp21 SLG held out).
+# shuffle_labels: the training labels are permuted among the scenarios of each (feeder, fault type), so measurements no
+# longer predict the label. Validation labels are permuted too (grid and early stopping see no real signal); the test
+# labels stay real. Expected Top-1 is near chance (1/75 uniform; about 3.4% if the model only learns a node-type prior).
+# Same architecture as contrast_gnn.yaml with graph_layers fixed to 2 and no grid. Run with --include-disabled.
+model_id: contrast_gnn
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_contrast_shuffle_row3
+shuffle_labels: true
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8

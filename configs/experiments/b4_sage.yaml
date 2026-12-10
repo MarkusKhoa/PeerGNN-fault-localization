@@ -1,0 +1,12 @@
+model_id: b4_sage
+split: unseen_feeder
+train: false
+epochs: 10
+lr: 0.001
+hidden_dim: 32
+message_steps: 2
+dropout: 0.0
+in_channels: 9
+n_estimators: 100
+n_jobs: -1
+negative_ratio: 16

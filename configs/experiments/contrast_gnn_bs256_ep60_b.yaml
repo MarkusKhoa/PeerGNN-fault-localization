@@ -1,0 +1,25 @@
+# ContrastGNN, Chen Table 2 row 3, large-batch run (configs/train_bs256.yaml), longer training: 60 epochs, patience 5.
+# Seed split across two processes (this one: 123). Same architecture and lr as contrast_gnn_bs256.yaml.
+# Run with --include-disabled.
+model_id: contrast_gnn
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_contrast_row3_bs256_ep60
+epochs: 60
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 3
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [123]
+val_fraction: 0.2
+retrain_full: false
+patience: 5

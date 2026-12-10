@@ -1,0 +1,30 @@
+# ContrastGnn on Chen Table 2 row 7 (fault_ll_to_llg): four training feeders, test EPRIckt24. Copied from contrast_gnn_size.yaml.
+# Same split, seeds, epochs, validation and early stopping as b1_chen_ggnn.yaml. Tuning budget matched to B1:
+# a four-cell grid (B1 searches T in {4, 8, 16, 32}; this model searches graph_layers in {1, 2, 3, 4}), 8 epochs each.
+# message_steps only sizes batches here. Run with --include-disabled.
+model_id: contrast_gnn
+split: fault_ll_to_llg
+train: false
+protocol: p4rest_contrast_row7
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]

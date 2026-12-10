@@ -1,0 +1,31 @@
+# PeerGNN (contrast_gnn), Chen Table 2 row 4 (train IEEE123, IEEE34, EPRIckt5, DISCOp23; test EPRIckt24 SLG).
+# Identical to contrast_gnn_size.yaml except validation: 20% of fault LOCATIONS per training feeder are held out
+# (every scenario at a held-out node goes to val), so grid choice and early stopping reward generalising to unseen
+# fault nodes instead of recalling seen ones. Run with --include-disabled.
+model_id: contrast_gnn
+split: size_transfer
+train: false
+protocol: p4rest_contrast_row4_vloc
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+val_split: location
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]

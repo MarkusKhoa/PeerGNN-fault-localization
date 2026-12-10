@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p4rest"
+version = "0.1.0"
+description = "Node-level fault localization research package for the Chen 2026 OpenDSS benchmark."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+    "torch-geometric",
+    "pandas",
+    "pyyaml",
+    "scipy",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+viz = ["matplotlib>=3.8"]
+physics = ["OpenDSSDirect.py>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+include = [
+    "data",
+    "data.*",
+    "metrics",
+    "metrics.*",
+    "models",
+    "models.*",
+    "training",
+    "training.*",
+    "eval",
+    "eval.*",
+    "inspection",
+    "inspection.*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

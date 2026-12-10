@@ -1,0 +1,30 @@
+# Factorisation of the no-edge control on Chen Table 2 row 4 (size_transfer, EPRIckt24 SLG).
+# Identical to contrast_gnn_size.yaml except use_depth: false: graph layers and virtual node are kept, the depth
+# encoding is removed. Compared with contrast_gnn_size.yaml and noedge_row4 it separates graph layers from depth.
+# Same grid as contrast_gnn_size.yaml (graph_layers in {1, 2, 3, 4}, 8 epochs each). Run with --include-disabled.
+model_id: contrast_gnn
+split: size_transfer
+train: false
+protocol: p4rest_contrast_nodepth_row4
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: false
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]

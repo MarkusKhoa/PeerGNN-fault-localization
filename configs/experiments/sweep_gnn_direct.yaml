@@ -1,0 +1,25 @@
+# SweepGnn v2: adds ungated direct channels (subtree max, subtree mean, path mean) to the readout.
+# Tests hypothesis H3 (signal from far nodes is attenuated by the gated sweeps). Same protocol, seeds,
+# epochs, early stopping and validation as sweep_gnn.yaml and b1_chen_ggnn.yaml so results pair by seed.
+# DISCOp21 only for now. train: false until the 40-epoch diagnostic run has finished and the GPU is free.
+model_id: sweep_gnn
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_sweep_row3
+epochs: 20
+lr: 0.001
+hidden_dim: 20
+rank: 2
+typed: true
+pool: maxmean
+sweeps: both
+shuffle_types: false
+direct: true
+message_steps: 2
+dropout: 0.0
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3

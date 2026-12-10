@@ -1,0 +1,26 @@
+# Matched PeerGNN no-depth robustness ablation (four Row 2 training feeders).
+model_id: contrast_gnn
+split: unseen_feeder
+train: false
+protocol: p4rest_robustness_hard_clean
+rank_mode: hard
+noise_augment: false
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: false
+typed: true
+# For ContrastGnn this field only sizes batches. All four variants use the same budget.
+message_steps: 2
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3

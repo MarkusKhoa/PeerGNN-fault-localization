@@ -1,0 +1,26 @@
+# ContrastGNN (PeerGNN), Chen Table 2 row 3 setting, large-batch run (use with configs/train_bs256.yaml).
+# Same architecture as contrast_gnn.yaml. The model computes the 43 scenario-relative features itself, so there is no
+# feature_set key. graph_layers fixed to 3 (no layer grid) for speed; the default-batch run's grid picked 3, 2, 3 across seeds.
+# Run with --include-disabled.
+model_id: contrast_gnn
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_contrast_row3_bs256
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 3
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3

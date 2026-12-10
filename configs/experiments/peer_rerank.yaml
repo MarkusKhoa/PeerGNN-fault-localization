@@ -1,0 +1,32 @@
+# PeerRerank on Chen Table 2 row 3 (five training feeders, DISCOp21 SLG): ContrastGnn shortlist + pairwise reranker (models/proposed/peer_rerank.py).
+# Identical to contrast_gnn.yaml (split, seeds, epochs, grid, val, early stop) except model_id and the three rerank keys,
+# so the difference to that run is the reranker alone. Run with --include-disabled.
+model_id: peer_rerank
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_peer_rerank
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+graph_layers: 2
+mlp_blocks: 2
+heads: 4
+numeric_embedding: periodic
+virtual_node: true
+use_depth: true
+typed: true
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]
+candidates: 16
+rerank_layers: 2
+shortlist_weight: 1.0

@@ -1,0 +1,24 @@
+# GATv2 on the 43 scenario-relative features, Chen Table 2 row 6 setting (train SLG, test EPRIckt24 LLG).
+# Same as b3_chen_gat_f43.yaml except the split. Batch 32 (configs/train.yaml). Run with --include-disabled.
+model_id: b3_gat
+split: fault_slg_to_llg
+train: false
+protocol: p4rest_gat_f43_row6
+feature_set: relative43
+epochs: 20
+lr: 0.001
+hidden_dim: 64
+dropout: 0.1
+heads: 4
+graph_layers: 2
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3, 4]
+  lr: [0.001]

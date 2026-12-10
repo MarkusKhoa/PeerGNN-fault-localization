@@ -1,0 +1,25 @@
+# Deep-GCN (Chen et al., JSAC 2020; ChebNet K=3,4,5, 256 filters, node-wise MLP head) on the nine released channels.
+# Chen Table 2 rows 4/5 setting (size transfer, EPRIckt24 SLG held out). Same split, seeds, epochs, validation and early stopping as the other baselines.
+# Tuning budget: grid over the number of Chebyshev layers {1, 2, 3} and lr {1e-3} (the paper's 2e-4 was dropped to save compute), 8 epochs each.
+# message_steps only sizes batches here. Adapted from the paper's flatten + n-way output (see models/baselines/deep_gcn.py).
+# Run with --include-disabled.
+model_id: b7_deep_gcn
+split: size_transfer
+train: false
+protocol: p4rest_deep_gcn_size
+epochs: 20
+lr: 0.001
+hidden_dim: 256
+dropout: 0.5
+graph_layers: 3
+message_steps: 8
+in_channels: 9
+negative_ratio: all
+seeds: [42, 123, 456]
+val_fraction: 0.2
+retrain_full: false
+patience: 3
+grid_epochs: 8
+grid:
+  graph_layers: [1, 2, 3]
+  lr: [0.001]

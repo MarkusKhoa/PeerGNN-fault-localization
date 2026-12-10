@@ -1,0 +1,22 @@
+# Same P4REST-RF control as b0_rf_epri16_row2.yaml, but on the row 3 training set (adds IEEE Low Voltage):
+# IEEE123, IEEE34, EPRIckt5, DISCOp23, IEEElv -> DISCOp21 SLG. Three seeds, no grid, no validation split.
+# Run with --include-disabled.
+model_id: b0_random_forest
+split: unseen_feeder_ggnn
+train: false
+protocol: p4rest_epri16_3seeds_row3
+epochs: 1
+n_estimators: 100
+n_jobs: -1
+negative_ratio: 16
+class_weight: balanced_subsample
+in_channels: 9
+lr: 0.001
+hidden_dim: 32
+message_steps: 8
+dropout: 0.0
+seeds: [42, 123, 456]
+val_fraction: 0.0
+retrain_full: true
+patience: 0
+grid_epochs: 1

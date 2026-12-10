@@ -1,0 +1,41 @@
+# Shared training harness. Experiments live under configs/experiments/.
+# The smoke: block is the Step 3 debug profile, not Chen Table 2.
+# Paths are relative to workspace_root unless absolute.
+
+workspace_root: "."
+protocol: configs/protocol.yaml
+
+outputs:
+  reports_dir: reports/step04_train
+
+device: auto
+seed: 0
+batch_size_scenarios: 32
+node_slot_budget: 160000
+eval_batch_multiplier: 2
+num_workers: 0
+amp: false
+graph_library: pyg
+
+optimizer:
+  name: adam
+  lr: 0.001
+
+probe:
+  name: harness_probe
+  hidden_dim: 32
+  n_layers: 1
+  dropout: 0.0
+  in_channels: 9
+
+smoke:
+  enabled: true
+  fault_types: [SLG]
+  scaler: as_released
+  train_feeders: [IEEE34, IEEE123]
+  eval_feeders: [DISCOp21]
+  loader_check_feeders: [IEEE37]
+  max_nodes: 200
+  max_epochs: 2
+  max_train_scenarios: 128
+  max_eval_scenarios: 64
