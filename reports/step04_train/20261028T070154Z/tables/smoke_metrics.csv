@@ -1,0 +1,2 @@
+architecture,chen_table2,device,seed,n_params,n_train,n_eval,epochs,train_loss,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+harness_probe,False,cuda,0,353,128,64,2,4.379691483452916,0.0,0.0,0.0,0.0,8.421875,0.42109375,8.35511925819344,0.417755962909672

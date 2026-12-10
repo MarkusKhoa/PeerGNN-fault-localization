@@ -1,0 +1,2 @@
+architecture,chen_table2,protocol,split,seed,device,n_params,n_train,n_eval,epochs,message_steps,negative_ratio,n_train_rows,val_fraction,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+b0_random_forest,False,p4rest_epri16_3seeds_row3,unseen_feeder_ggnn,123,cpu,833114,23384,1340,1,8,16,6203826,0.0,0.9201492537313433,0.95,0.9574626865671642,0.9016756220578251,0.6,0.03,8.192969584391632,0.4096484792195816

@@ -1,0 +1,2 @@
+architecture,chen_table2,protocol,split,seed,device,n_params,n_train,n_eval,epochs,message_steps,negative_ratio,n_train_rows,val_fraction,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+b1_ggnn,False,p4rest_ggnn_f43_row2,unseen_feeder,123,cuda,10849,14354,1340,13,8,all,,0.2,0.8238805970149253,0.9656716417910448,0.9798507462686568,0.8207307145442159,1.1843283582089552,0.05921641791044776,1.3690700615257223,0.06845350307628612

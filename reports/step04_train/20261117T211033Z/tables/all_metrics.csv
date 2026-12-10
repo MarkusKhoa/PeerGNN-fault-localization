@@ -1,0 +1,4 @@
+yaml_stem,architecture,chen_table2,protocol,split,seed,device,n_params,n_train,n_eval,epochs,T,negative_ratio,n_train_rows,val_fraction,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+contrast_gnn_angle,contrast_gnn,False,p4rest_contrast_row3_angle,unseen_feeder_ggnn,42,cuda,259505,18707,1340,9,8,all,,0.2,0.6701492537313433,0.9835820895522388,1.0,0.6591015417642405,2.830597014925373,0.14152985074626864,2.6521437042592484,0.13260718521296241
+contrast_gnn_angle,contrast_gnn,False,p4rest_contrast_row3_angle,unseen_feeder_ggnn,123,cuda,259505,18707,1340,18,8,all,,0.2,0.826865671641791,0.994776119402985,1.0,0.8228515556858066,1.4,0.06999999999999999,1.6754241471043831,0.08377120735521916
+contrast_gnn_angle,contrast_gnn,False,p4rest_contrast_row3_angle,unseen_feeder_ggnn,456,cuda,213617,18707,1340,20,8,all,,0.2,0.65,0.9664179104477612,0.9850746268656716,0.6418993751226062,3.1223880597014926,0.15611940298507462,3.0500575588303604,0.152502877941518

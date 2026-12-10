@@ -1,0 +1,2 @@
+yaml_stem,architecture,chen_table2,protocol,split,seed,device,n_params,n_train,n_eval,epochs,T,negative_ratio,n_train_rows,val_fraction,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+smoke_b3_chen_gat,b3_gat,False,p4rest_gat_row3,unseen_feeder_ggnn,42,cuda,9921,18707,1340,1,8,all,,0.2,0.29328358208955224,0.4626865671641791,0.48880597014925375,0.2890463153399417,5.312686567164179,0.26563432835820894,5.526985350238084,0.2763492675119042

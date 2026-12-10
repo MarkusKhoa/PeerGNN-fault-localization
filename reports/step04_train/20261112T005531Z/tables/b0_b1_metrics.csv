@@ -1,0 +1,2 @@
+yaml_stem,architecture,chen_table2,protocol,split,seed,device,n_params,n_train,n_eval,epochs,T,negative_ratio,n_train_rows,val_fraction,top1,top3,top5,f1_weighted,bbe_hops,bbe_norm,wbe_hops,wbe_norm
+contrast_gnn_bs256_ep60_b,contrast_gnn,False,p4rest_contrast_row3_bs256_ep60,unseen_feeder_ggnn,123,cuda,208369,18707,1340,46,8,all,,0.2,0.8134328358208955,0.9701492537313433,1.0,0.7944142921754862,1.5208955223880598,0.076044776119403,1.5247917487104699,0.07623958743552349

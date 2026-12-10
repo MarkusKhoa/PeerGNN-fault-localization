@@ -1,0 +1,2 @@
+architecture,chen_table2,split,device,n_params,n_train,n_eval,epochs,message_steps,negative_ratio,top1,top3,top5,f1_weighted,bbe_hops,wbe_hops
+b0_random_forest,False,unseen_feeder,cpu,313826,17942,1340,1,8,16,0.926865671641791,0.9567164179104478,0.9567164179104478,0.915869667740781,0.5955223880597015,8.182199220372995
